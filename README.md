@@ -380,7 +380,7 @@ Build     : SUCCESS
 
 ---
 
-# 👨💻 Author
+# 💻 Author
 
 **Aryan Singh**
 
