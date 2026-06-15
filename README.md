@@ -1,26 +1,71 @@
-# Payment Orchestration Layer with Multi-Gateway Failover
+# 🚀 Payment Orchestration Layer with Multi-Gateway Failover
 
-## Overview
+![Java](https://img.shields.io/badge/Java-21-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-green)
+![MySQL](https://img.shields.io/badge/MySQL-8-blue)
+![Swagger](https://img.shields.io/badge/OpenAPI-3.1-brightgreen)
+![Build](https://img.shields.io/badge/Build-Passing-success)
+![Tests](https://img.shields.io/badge/Tests-74_Passing-success)
 
-The Payment Orchestration Layer is a production-grade Spring Boot backend system designed to provide a unified payment processing platform across multiple payment gateways.
+## 📖 Overview
 
-The platform intelligently routes transactions, handles gateway failures, prevents duplicate processing, manages asynchronous webhook events, performs automated reconciliation, and exposes operational analytics APIs.
+The **Payment Orchestration Layer** is a production-grade backend platform built using **Spring Boot** and **MySQL** that acts as an intelligent middleware between merchant applications and multiple payment gateways.
 
-The system acts as a middleware layer between merchant applications and payment providers such as Razorpay, Stripe, PayU, and UPI.
+The system provides:
+
+* Smart payment routing
+* Gateway failover
+* Circuit breaker protection
+* Idempotent payment processing
+* Webhook handling
+* Dead Letter Queue (DLQ)
+* Automated reconciliation
+* Operational analytics
+* OpenAPI/Swagger documentation
+
+The platform is designed to improve payment reliability, increase authorization success rates, and simplify integration with multiple payment providers.
 
 ---
 
-## Key Features
+# 🏗️ Architecture Overview
 
-### Smart Routing Engine
+```text
+Merchant Application
+        │
+        ▼
+Payment Orchestration Layer
+        │
+ ┌──────┼──────┬──────┐
+ ▼      ▼      ▼      ▼
+Stripe Razorpay PayU UPI
+        │
+        ▼
+      MySQL
+```
 
-* Health-based routing
-* Weighted routing
-* Round-robin routing
-* Failover routing
+---
+
+# ✨ Key Features
+
+## 🚦 Smart Routing Engine
+
+Supports multiple routing strategies:
+
+* Health-Based Routing
+* Weighted Routing
+* Round Robin Routing
+* Failover Routing
+
+Features:
+
 * Dynamic gateway selection
+* Gateway health awareness
+* Automatic failover
+* Routing score calculation
 
-### Multi-Gateway Support
+---
+
+## 💳 Multi-Gateway Payment Processing
 
 Supported gateways:
 
@@ -29,31 +74,35 @@ Supported gateways:
 * PayU
 * UPI
 
-Operations supported:
+Supported operations:
 
 * Payment Authorization
 * Payment Capture
 * Payment Refund
-* Payment Status Tracking
+* Payment Status Retrieval
 
-### Circuit Breaker Protection
+---
 
-Gateway resilience using:
+## ⚡ Circuit Breaker Protection
 
-* CLOSED state
-* OPEN state
-* HALF_OPEN state
+Gateway resilience implementation using:
 
-Features:
+* CLOSED
+* OPEN
+* HALF_OPEN
 
-* Failure threshold detection
+Capabilities:
+
+* Failure threshold monitoring
 * Automatic recovery
 * Gateway isolation
-* Failover support
+* Retry prevention during outages
 
-### Transaction State Machine
+---
 
-Supported transaction states:
+## 🔄 Transaction State Machine
+
+Supported states:
 
 * CREATED
 * PROCESSING
@@ -67,101 +116,139 @@ Features:
 
 * Strict transition validation
 * Audit logging
-* Transaction timeline tracking
+* Transaction lifecycle tracking
 
-### Idempotency Protection
+---
 
-Prevents duplicate processing through:
+## 🛡️ Idempotency Layer
+
+Prevents duplicate payment processing.
+
+Features:
 
 * Idempotency-Key support
 * Request hashing
-* Cached responses
+* Response caching
 * Concurrent request protection
 
-### Webhook Processing
+---
+
+## 🔔 Webhook Processing
 
 Features:
 
 * Signature validation
-* Duplicate detection
+* Duplicate event detection
 * Retry mechanism
-* Dead Letter Queue
 * Audit logging
+* State synchronization
 
-### Dead Letter Queue (DLQ)
+Supported webhook providers:
+
+* Stripe
+* Razorpay
+* PayU
+* UPI
+
+---
+
+## 📥 Dead Letter Queue (DLQ)
 
 Failed webhook events are:
 
 * Queued
 * Retried
-* Moved to DLQ after max retries
+* Moved to DLQ after retry exhaustion
 * Replayable through APIs
 
-### Reconciliation Engine
+---
 
-Scheduled reconciliation:
+## 📊 Reconciliation Engine
 
-* Internal state verification
-* Gateway state comparison
+Automated reconciliation between:
+
+* Internal transaction records
+* Gateway transaction status
+
+Capabilities:
+
 * Discrepancy detection
+* Scheduled reconciliation
 * Reconciliation reporting
 
-### Analytics & Monitoring
+---
 
-Provides APIs for:
+## 📈 Analytics & Monitoring
+
+Provides operational APIs for:
 
 * Transaction statistics
-* Gateway health metrics
-* Circuit breaker states
+* Gateway health
+* Circuit breaker status
 * Reconciliation summaries
-* Webhook queue monitoring
-
-### Swagger Documentation
-
-Interactive API documentation available via OpenAPI 3.
+* Webhook monitoring
 
 ---
 
-# Technology Stack
+## 📚 Swagger / OpenAPI
 
-| Technology        | Version |
-| ----------------- | ------- |
-| Java              | 21      |
-| Spring Boot       | 3.x     |
-| Maven             | 3.9+    |
-| MySQL             | 8+      |
-| Spring Data JPA   | Latest  |
-| Hibernate         | Latest  |
-| Lombok            | Latest  |
-| OpenAPI / Swagger | Latest  |
-| JUnit 5           | Latest  |
+Interactive API documentation available through Swagger UI.
+
+Swagger URL:
+
+```text
+http://localhost:8080/swagger-ui/index.html
+```
+
+OpenAPI JSON:
+
+```text
+http://localhost:8080/v3/api-docs
+```
 
 ---
 
-# Project Structure
+# 🛠️ Technology Stack
+
+| Technology      | Version |
+| --------------- | ------- |
+| Java            | 21      |
+| Spring Boot     | 3.x     |
+| Maven           | 3.9+    |
+| MySQL           | 8+      |
+| Spring Data JPA | Latest  |
+| Hibernate       | Latest  |
+| Lombok          | Latest  |
+| Swagger/OpenAPI | Latest  |
+| JUnit 5         | Latest  |
+
+---
+
+# 📂 Project Structure
 
 ```text
 payment-orchestration-layer
 │
-├── src/main/java/com/paymentorchestrator
-│   ├── controller
-│   ├── service
-│   ├── repository
-│   ├── entity
-│   ├── routing
-│   ├── gateway
-│   ├── webhook
-│   ├── reconciliation
-│   ├── statemachine
-│   ├── config
-│   ├── exception
-│   └── util
-│
-├── src/main/resources
-│   └── application.properties
+├── src
+│   ├── main
+│   │   ├── java/com/paymentorchestrator
+│   │   │   ├── controller
+│   │   │   ├── service
+│   │   │   ├── repository
+│   │   │   ├── entity
+│   │   │   ├── routing
+│   │   │   ├── gateway
+│   │   │   ├── webhook
+│   │   │   ├── reconciliation
+│   │   │   ├── statemachine
+│   │   │   ├── config
+│   │   │   ├── exception
+│   │   │   └── util
+│   │
+│   └── resources
+│       └── application.properties
 │
 ├── src/test/java
-│
 ├── pom.xml
 ├── README.md
 ├── Architecture.md
@@ -172,7 +259,7 @@ payment-orchestration-layer
 
 ---
 
-# Database Setup
+# 🗄️ Database Setup
 
 Create database:
 
@@ -195,7 +282,7 @@ src/main/resources/application.properties
 
 ---
 
-# Running the Application
+# ▶️ Running the Application
 
 ## Build
 
@@ -209,7 +296,7 @@ mvn clean install
 mvn spring-boot:run
 ```
 
-Application starts on:
+Application runs at:
 
 ```text
 http://localhost:8080
@@ -217,23 +304,7 @@ http://localhost:8080
 
 ---
 
-# Swagger UI
-
-Access Swagger:
-
-```text
-http://localhost:8080/swagger-ui/index.html
-```
-
-OpenAPI JSON:
-
-```text
-http://localhost:8080/v3/api-docs
-```
-
----
-
-# API Highlights
+# 🔍 API Highlights
 
 ## Payments
 
@@ -270,7 +341,7 @@ GET /api/v1/admin/webhooks/summary
 
 ---
 
-# Testing
+# 🧪 Testing
 
 Run all tests:
 
@@ -278,20 +349,18 @@ Run all tests:
 mvn test
 ```
 
-Current Results:
+Current status:
 
 ```text
-Tests Run: 74
-Failures: 0
-Errors: 0
-BUILD SUCCESS
+Tests Run : 74
+Failures  : 0
+Errors    : 0
+Build     : SUCCESS
 ```
 
 ---
 
-# Documentation
-
-Additional documentation:
+# 📑 Additional Documentation
 
 * Architecture.md
 * DatabaseSchema.md
@@ -300,20 +369,20 @@ Additional documentation:
 
 ---
 
-# Future Enhancements
+# 🚀 Future Improvements
 
 * Redis-based distributed idempotency
 * Kafka event streaming
+* OpenTelemetry distributed tracing
 * ML-driven routing optimization
-* Additional gateway integrations
-* Distributed tracing with OpenTelemetry
+* Additional payment gateway integrations
 * Kubernetes deployment support
 
 ---
 
-# Author
+# 👨‍💻 Author
 
-Aryan Singh
+**Aryan Singh**
 
 Artificial Intelligence & Data Science
 
