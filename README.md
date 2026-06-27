@@ -3,6 +3,7 @@
 ![Java](https://img.shields.io/badge/Java-21-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-green)
 ![MySQL](https://img.shields.io/badge/MySQL-8-blue)
+![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED?logo=docker&logoColor=white)
 ![Swagger](https://img.shields.io/badge/OpenAPI-3.1-brightgreen)
 ![Build](https://img.shields.io/badge/Build-Passing-success)
 ![Tests](https://img.shields.io/badge/Tests-74_Passing-success)
@@ -190,18 +191,23 @@ Provides operational APIs for:
 
 ---
 
-## 📚 Swagger / OpenAPI
+## 📚 Swagger / OpenAPI & Accessing the App
 
-Interactive API documentation available through Swagger UI.
+> **Note:** Because this is a pure backend API, there is no HTML frontend at the root URL. If you visit `/`, you will see a standard **Whitelabel Error Page (404)**. This is normal!
 
-Swagger URL:
+To interact with the application, you must access the **Swagger UI** by appending `/swagger-ui/index.html` to your base URL.
 
+**Local Environment:**
 ```text
 http://localhost:8080/swagger-ui/index.html
 ```
 
-OpenAPI JSON:
+**Production Environment (e.g., Render):**
+```text
+https://your-app-name.onrender.com/swagger-ui/index.html
+```
 
+**OpenAPI JSON Data:**
 ```text
 http://localhost:8080/v3/api-docs
 ```
